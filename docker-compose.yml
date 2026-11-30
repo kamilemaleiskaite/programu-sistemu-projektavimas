@@ -1,14 +1,34 @@
+# One command starts everything (COMP-02): docker compose up --build
+# Then open http://localhost:8080
 services:
-  teamchat:
-    build: .
-    ports:
-      - "8080:8080"
+  db:
+    image: postgres:17-alpine
     environment:
-      PORT: 8080
-      JWT_SECRET: change-this-in-production
+      POSTGRES_DB: teamchat
+      POSTGRES_USER: teamchat
+      POSTGRES_PASSWORD: teamchat
     volumes:
-      - teamchat-data:/app/data
-      - teamchat-uploads:/app/uploads
+      - teamchat-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teamchat -d teamchat"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      ConnectionStrings__TeamChat: Host=db;Port=5432;Database=teamchat;Username=teamchat;Password=teamchat
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
 volumes:
-  teamchat-data:
-  teamchat-uploads:
+  teamchat-db:
