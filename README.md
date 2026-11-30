@@ -2,8 +2,8 @@
 
 TeamChat base platform implementation.
 
-The implementation follows `TeamChat_specifikacijos_ivertinimas.pdf` and the
-TeamChat REST contract in `openapi.yaml` (copied into this environment by the
+The implementation follows `docs/TeamChat/TeamChat_specifikacijos_ivertinimas.pdf` and the
+TeamChat REST contract in `docs/TeamChat/openapi.yaml` (copied into this environment by the
 project operator).
 
 ## Run locally
