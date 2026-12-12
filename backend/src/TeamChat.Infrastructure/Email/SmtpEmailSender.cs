@@ -55,6 +55,7 @@ public sealed class SmtpEmailSender(
         };
 
         using var client = new SmtpClient();
+        client.CheckCertificateRevocation = false;
 
         await client.ConnectAsync(
             _settings.Host,
