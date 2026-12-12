@@ -8,6 +8,7 @@ using TeamChat.Infrastructure.Persistence;
 using TeamChat.Infrastructure.Realtime;
 using TeamChat.Shared.Events;
 using TeamChat.Shared.Realtime;
+using TeamChat.Contexts.Identity.Domain;
 
 namespace TeamChat.Infrastructure;
 
@@ -23,6 +24,10 @@ public static class DependencyInjection
         services.AddScoped<IConversationRepository, ConversationRepository>();
         services.AddScoped<IMessageRepository, MessageRepository>();
         services.AddScoped<IUnitOfWork, EfUnitOfWork>();
+
+        // Identity
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IVerificationCodeRepository, VerificationCodeRepository>();
 
         services.AddScoped<IEventBus, InMemoryEventBus>();
 

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TeamChat.Contexts.Messaging.Domain;
+using TeamChat.Contexts.Identity.Domain;
 
 namespace TeamChat.Infrastructure.Persistence;
 
@@ -50,4 +51,40 @@ internal sealed class EfUnitOfWork(TeamChatDbContext db) : IUnitOfWork
         await transaction.CommitAsync(cancellationToken);
         return result;
     }
+}
+
+internal sealed class UserRepository(TeamChatDbContext db) : IUserRepository
+{
+    public Task<User?> GetByIdAsync(
+        Guid id,
+        CancellationToken cancellationToken) =>
+        db.Users.SingleOrDefaultAsync(
+            u => u.Id == id,
+            cancellationToken);
+
+    public Task<User?> FindByNormalizedEmailAsync(
+        string normalizedEmail,
+        CancellationToken cancellationToken) =>
+        db.Users.SingleOrDefaultAsync(
+            u => u.NormalizedEmail == normalizedEmail,
+            cancellationToken);
+
+    public void Add(User user) =>
+        db.Users.Add(user);
+}
+
+internal sealed class VerificationCodeRepository(TeamChatDbContext db)
+    : IVerificationCodeRepository
+{
+    public Task<VerificationCode?> FindLatestAsync(
+        Guid userId,
+        VerificationCodePurpose purpose,
+        CancellationToken cancellationToken) =>
+        db.VerificationCodes
+            .Where(v => v.UserId == userId && v.Purpose == purpose)
+            .OrderByDescending(v => v.CreatedAt)
+            .FirstOrDefaultAsync(cancellationToken);
+
+    public void Add(VerificationCode verificationCode) =>
+        db.VerificationCodes.Add(verificationCode);
 }
