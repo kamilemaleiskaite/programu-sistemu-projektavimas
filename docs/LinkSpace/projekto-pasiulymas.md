@@ -1,0 +1,15 @@
+# LinkSpace – komunikacijos darbalaukio aplikacija
+
+Šiuolaikinėse komandose, organizacijose ir universitetuose kasdien vyksta didelis informacijos apsikeitimas. Naudotojams svarbu greitai susisiekti su kitu žmogumi arba patogiai bendrauti bendroje erdvėje su didesne grupe. Kai pokalbiai vyksta skirtingose platformose arba nėra aiškiai organizuojami, gali būti sunku rasti reikiamą informaciją ir sekti vykstančias diskusijas. Šio projekto tikslas – sukurti komunikacijos darbalaukio aplikaciją „LinkSpace“, skirtą patogiam privačiam ir komandiniam bendravimui vienoje sistemoje.
+
+Pagrindinė sistemos funkcija būtų privačių pokalbių ir kanalų valdymas. Naudotojai galėtų pradėti privatų pokalbį su kitu naudotoju ir realiuoju laiku siųsti bei gauti tekstines žinutes. Taip pat būtų galima kurti kanalus, skirtus bendram bendravimui. Kanalai būtų dviejų tipų – vieši, prie kurių galėtų prisijungti bet kuris komandos narys, ir privatūs, kurių turinį galėtų matyti tik pakviesti naudotojai.
+
+Kiekviename pokalbyje naudotojai galėtų siųsti tekstines žinutes, atsakyti į ankstesnes žinutes, jas redaguoti arba ištrinti. Taip pat būtų galima naudoti reakcijas ir matyti, ar žinutė buvo perskaityta. Programoje taip pat būtų galima dalintis failais – dokumentais, paveikslėliais, garso ar vaizdo įrašais. Sistema tikrintų failų dydį ir formatą, rodytų įkėlimo eigą, o naudotojai galėtų failus peržiūrėti, atsisiųsti ar persiųsti į kitus pokalbius. Sistema turėtų užtikrinti, kad naujos žinutės ir kiti pokalbio pakeitimai būtų iš karto matomi kitiems pokalbio dalyviams. 
+
+Naudotojai taip pat galėtų dalintis failais privačiuose pokalbiuose ir kanaluose. Prie žinutės būtų galima pridėti dokumentus, paveikslėlius ar kitus leidžiamus failų tipus. Sistema tikrintų failo formatą ir dydį prieš jį išsaugant. Kiti pokalbio dalyviai galėtų atsisiųsti pasidalintus failus, o failą išsiuntęs naudotojas galėtų jį pašalinti kartu su savo žinute. Failų prieinamumas būtų valdomas pagal pokalbio ar kanalo prieigos teises.
+
+Sistema taip pat suteiktų galimybę ieškoti naudotojų, pokalbių ir ankstesnių žinučių. Naudotojas galėtų matyti savo privačius pokalbius, kanalus, prie kurių yra prisijungęs, bei viešus kanalus, prie kurių gali prisijungti. Kanaluose būtų galima valdyti jų narius ir prieigos teises pagal naudotojo rolę.
+
+Sistemoje būtų numatytas naudotojų ir prieigos teisių valdymas. Naudotojai galėtų kurti kanalus, o kanalo administratorius galėtų pridėti arba pašalinti narius, keisti kanalo nustatymus bei valdyti kitus kanalo administravimo veiksmus. Prieiga prie privataus kanalo būtų suteikiama tik jo nariams.
+
+Vienas pagrindinių projekto iššūkių būtų užtikrinti patikimą realaus laiko komunikaciją ir tinkamą prieigos kontrolę. Sistema turi korektiškai veikti keliems naudotojams vienu metu siunčiant žinutes, dalinantis failais ar naudojantis tuo pačiu kanalu. Taip pat turi būti užtikrinta, kad privatūs pokalbiai, kanalai ir juose dalinami failai būtų prieinami tik teisę juos matyti turintiems naudotojams.
