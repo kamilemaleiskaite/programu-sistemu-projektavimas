@@ -5,7 +5,6 @@ namespace TeamChat.Contexts.Identity.Domain;
 /// Stores account information, password hash and email verification status.
 /// </summary>
 public sealed class User
-public sealed class User
 {
     private User() { }
     public Guid Id { get; private set; }

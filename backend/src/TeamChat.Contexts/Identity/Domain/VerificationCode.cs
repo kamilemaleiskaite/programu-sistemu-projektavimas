@@ -6,7 +6,6 @@ namespace TeamChat.Contexts.Identity.Domain;
 /// and failed-attempt tracking.
 /// </summary>
 public sealed class VerificationCode
-public sealed class VerificationCode
 {
     private VerificationCode() { } 
     public Guid Id { get; private set; }
