@@ -20,6 +20,8 @@ public static class DependencyInjection
         services.AddScoped<PasswordHasher>();
         services.AddScoped<PasswordValidator>();
         services.AddScoped<VerificationCodeGenerator>();
+        services.AddScoped<EmailValidator>();
+        services.AddScoped<RegistrationService>();
 
         // Presence (in memory, one roster per server)
         services.AddSingleton<PresenceRoster>();

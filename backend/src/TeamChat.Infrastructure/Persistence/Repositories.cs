@@ -41,7 +41,7 @@ internal sealed class MessageRepository(TeamChatDbContext db) : IMessageReposito
             .ToListAsync(cancellationToken);
 }
 
-internal sealed class EfUnitOfWork(TeamChatDbContext db) : IUnitOfWork
+internal sealed class EfUnitOfWork(TeamChatDbContext db) : IUnitOfWork, IIdentityUnitOfWork
 {
     public async Task<T> InTransactionAsync<T>(Func<CancellationToken, Task<T>> work, CancellationToken cancellationToken)
     {
