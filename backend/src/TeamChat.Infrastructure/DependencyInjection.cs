@@ -8,6 +8,10 @@ using TeamChat.Infrastructure.Persistence;
 using TeamChat.Infrastructure.Realtime;
 using TeamChat.Shared.Events;
 using TeamChat.Shared.Realtime;
+using TeamChat.Contexts.Identity.Domain;
+using Microsoft.Extensions.Options;
+using TeamChat.Contexts.Identity.Application;
+using TeamChat.Infrastructure.Email;
 
 namespace TeamChat.Infrastructure;
 
@@ -24,6 +28,25 @@ public static class DependencyInjection
         services.AddScoped<IMessageRepository, MessageRepository>();
         services.AddScoped<IUnitOfWork, EfUnitOfWork>();
 
+        // Identity
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IVerificationCodeRepository, VerificationCodeRepository>();
+        services.AddScoped<IIdentityUnitOfWork, EfUnitOfWork>();
+
+        // Email
+        services.Configure<EmailSettings>(settings =>
+        {
+            var section = configuration.GetSection(EmailSettings.SectionName);
+
+            settings.Host = section["Host"] ?? string.Empty;
+            settings.Port = int.TryParse(section["Port"], out var port) ? port : 587;
+            settings.SenderName = section["SenderName"] ?? "TeamChat";
+            settings.SenderEmail = section["SenderEmail"] ?? string.Empty;
+            settings.Username = section["Username"] ?? string.Empty;
+            settings.Password = section["Password"] ?? string.Empty;
+        });
+        services.AddScoped<IEmailSender, SmtpEmailSender>();
+        
         services.AddScoped<IEventBus, InMemoryEventBus>();
 
         services.AddSingleton<IConnectionRegistry, ConnectionRegistry>();
