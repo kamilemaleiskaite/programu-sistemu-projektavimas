@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TeamChat.Contexts.Messaging.Domain;
+using TeamChat.Contexts.Identity.Domain;
 
 namespace TeamChat.Infrastructure.Persistence;
 
@@ -12,11 +13,16 @@ public sealed class TeamChatDbContext(DbContextOptions<TeamChatDbContext> option
 {
     public DbSet<Conversation> Conversations => Set<Conversation>();
     public DbSet<Message> Messages => Set<Message>();
+    public DbSet<User> Users => Set<User>();
+
+    public DbSet<VerificationCode> VerificationCodes => Set<VerificationCode>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Conversation>(Configure);
         modelBuilder.Entity<Message>(Configure);
+        modelBuilder.Entity<User>(Configure);
+        modelBuilder.Entity<VerificationCode>(Configure);
     }
 
     private static void Configure(EntityTypeBuilder<Conversation> entity)
@@ -59,7 +65,66 @@ public sealed class TeamChatDbContext(DbContextOptions<TeamChatDbContext> option
         entity.HasIndex(m => new { m.ConversationId, m.Seq }).IsUnique();
         entity.HasIndex(m => new { m.ConversationId, m.ClientMessageId }).IsUnique();
     }
+    
+    private static void Configure(EntityTypeBuilder<User> entity)
+    {
+        entity.ToTable("user");
+        entity.HasKey(u => u.Id);
+        entity.Property(u => u.Id)
+            .HasColumnName("id");
+        entity.Property(u => u.Email)
+            .HasColumnName("email")
+            .HasMaxLength(254)
+            .IsRequired();
+        entity.Property(u => u.NormalizedEmail)
+            .HasColumnName("normalized_email")
+            .HasMaxLength(254)
+            .IsRequired();
+        entity.Property(u => u.PasswordHash)
+            .HasColumnName("password_hash")
+            .IsRequired();
+        entity.Property(u => u.IsEmailVerified)
+            .HasColumnName("is_email_verified");
+        entity.Property(u => u.CreatedAt)
+            .HasColumnName("created_at");
+        entity.Property(u => u.UpdatedAt)
+            .HasColumnName("updated_at");
+        entity.HasIndex(u => u.NormalizedEmail)
+            .IsUnique();
+    }
 
+    private static void Configure(EntityTypeBuilder<VerificationCode> entity)
+    {
+        entity.ToTable("verification_code");
+        entity.HasKey(v => v.Id);
+        entity.Property(v => v.Id)
+            .HasColumnName("id");
+        entity.Property(v => v.UserId)
+            .HasColumnName("user_id");
+        entity.Property(v => v.Purpose)
+            .HasColumnName("purpose")
+            .HasConversion<string>()
+            .HasMaxLength(32);
+        entity.Property(v => v.CodeHash)
+            .HasColumnName("code_hash")
+            .IsRequired();
+        entity.Property(v => v.CreatedAt)
+            .HasColumnName("created_at");
+        entity.Property(v => v.ExpiresAt)
+            .HasColumnName("expires_at");
+        entity.Property(v => v.LastSentAt)
+            .HasColumnName("last_sent_at");
+        entity.Property(v => v.FailedAttempts)
+            .HasColumnName("failed_attempts");
+        entity.Property(v => v.UsedAt)
+            .HasColumnName("used_at");
+        entity.HasOne<User>()
+            .WithMany()
+            .HasForeignKey(v => v.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        entity.HasIndex(v => new { v.UserId, v.Purpose });
+    }
     private static Microsoft.EntityFrameworkCore.Storage.ValueConversion.ValueConverter<TEnum, string> EnumAsUpperText<TEnum>()
         where TEnum : struct, Enum =>
         new(value => value.ToString().ToUpperInvariant(), text => Enum.Parse<TEnum>(text, true));
